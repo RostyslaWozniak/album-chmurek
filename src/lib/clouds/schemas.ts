@@ -31,7 +31,7 @@ export const weatherLabels: Record<Weather, string> = {
     windy: 'Wietrznie',
 };
 
-const rawCloudSchema = z.object({
+export const rawCloudSchema = z.object({
     id: z.string(),
     name: z.string(),
     rarity: raritySchema,
