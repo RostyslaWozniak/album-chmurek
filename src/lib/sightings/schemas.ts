@@ -11,7 +11,6 @@ export const rawSightingSchema = z.object({
         image_url: true,
     }),
     spotted_on: z.iso.date(),
-
     place: z.string(),
     note: z.string().nullable(),
     created_at: z.iso.datetime(),
@@ -31,3 +30,25 @@ export const sightingSchema = rawSightingSchema.transform(
     }),
 );
 export type Sighting = z.infer<typeof sightingSchema>;
+
+export const sightingFormSchema = z.object({
+    cloudId: z.string().min(1, 'Wybierz chmurkę.'),
+    spottedOn: z.iso.date('Podaj datę obserwacji.'),
+    place: z
+        .string()
+        .trim()
+        .min(1, 'Wpisz miejsce obserwacji.')
+        .max(80, 'Maksymalnie 80 znaków.'),
+    note: z.string().trim().max(500, 'Maksymalnie 500 znaków.'),
+});
+
+export type SightingFormValues = z.infer<typeof sightingFormSchema>;
+
+const validationIssueSchema = z.object({
+    type: z.string(),
+    loc: z.array(z.string()),
+    msg: z.string(),
+});
+export const validationErrorSchema = z.object({
+    detail: z.array(validationIssueSchema),
+});
