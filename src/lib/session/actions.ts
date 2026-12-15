@@ -1,11 +1,14 @@
 'use server';
 
 import { cookies } from 'next/headers';
-import { ROLE_COOKIE } from './role';
+import { ROLE_COOKIE, roleSchema } from './role';
 
 export async function setRole(formData: FormData) {
     const cookieStore = await cookies();
-    cookieStore.set(ROLE_COOKIE, String(formData.get('role')), {
+    const result = roleSchema.safeParse(formData.get('role'));
+    if (!result.success) return;
+
+    cookieStore.set(ROLE_COOKIE, result.data, {
         httpOnly: true,
         sameSite: 'lax',
         path: '/',
