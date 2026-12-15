@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { setRole } from '@/lib/session/actions';
 import { getRole, roleLabels, roleSchema } from '@/lib/session/role';
+import { Button } from '@/components/ui/button';
+import { NavLink } from '@/components/NavLink';
 
 export async function Header() {
     const currentRole = await getRole();
@@ -24,9 +25,8 @@ export async function Header() {
                 </Link>
 
                 <nav aria-label="Główna" className="flex gap-1">
-                    <Button asChild variant="ghost" size="sm">
-                        <Link href="/kolekcja">Kolekcja</Link>
-                    </Button>
+                    <NavLink href="/kolekcja">Kolekcja</NavLink>
+                    <NavLink href="/dziennik">Dziennik</NavLink>
                 </nav>
 
                 <form action={setRole} className="ml-auto">
