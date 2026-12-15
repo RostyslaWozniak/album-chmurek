@@ -1,7 +1,9 @@
 import { type Metadata } from 'next';
 import { getSightings } from '@/lib/sightings/queries';
-import { loadSightingsSearchParams } from './search-params';
 import { SightingCard } from '@/components/SightingCard';
+import { weatherLabels } from '@/lib/clouds/schemas';
+import { WeatherFilter } from './WeatherFilter';
+import { loadSightingsSearchParams } from './search-params';
 
 export const metadata: Metadata = { title: 'Dziennik obserwacji' };
 
@@ -11,12 +13,18 @@ export default async function PageSightings({
     const { pogoda } = await loadSightingsSearchParams(searchParams);
 
     const sightings = await getSightings({ weather: pogoda });
+
+    const emptyMessage =
+        pogoda.length > 0
+            ? `Brak obserwacji z pogodą ${pogoda.map((p) => weatherLabels[p]).join(', ')}`
+            : 'Nie ma jeszcze żadnych obserwacji.';
     return (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-1">
                 <h1 className="text-2xl font-bold">Dziennik obserwacji</h1>
                 <p className="text-on-surface-variant">Wszystkie obserwacje.</p>
             </div>
+            <WeatherFilter />
 
             {sightings.length > 0 ? (
                 <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
@@ -27,9 +35,7 @@ export default async function PageSightings({
                     ))}
                 </ul>
             ) : (
-                <p className="text-center">
-                    Nie ma jeszcze żadnych obserwacji.
-                </p>
+                <p className="text-center">{emptyMessage}</p>
             )}
         </div>
     );
