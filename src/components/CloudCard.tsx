@@ -4,7 +4,13 @@ import { RarityBadge, rarityCardClassNames } from '@/components/RarityBadge';
 import type { Cloud } from '@/lib/clouds/schemas';
 import { cn } from '@/lib/utils';
 
-export function CloudCard({ cloud }: { cloud: Cloud }) {
+export function CloudCard({
+    cloud,
+    eager = false,
+}: {
+    cloud: Cloud;
+    eager?: boolean;
+}) {
     return (
         <Link
             href={`/kolekcja/${cloud.id}`}
@@ -16,6 +22,7 @@ export function CloudCard({ cloud }: { cloud: Cloud }) {
             <Image
                 src={cloud.imageUrl}
                 alt=""
+                loading={eager ? 'eager' : 'lazy'}
                 width={220}
                 height={235}
                 className="h-auto w-28 md:w-32"
