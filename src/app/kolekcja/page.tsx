@@ -6,6 +6,8 @@ import { loadCollectionSearchParams } from './search-params';
 
 export const metadata: Metadata = { title: 'Kolekcja' };
 
+const EAGER_IMAGES_COUNT = 4;
+
 export default async function CollectionPage({
     searchParams,
 }: PageProps<'/kolekcja'>) {
@@ -24,9 +26,12 @@ export default async function CollectionPage({
             <RarityFilter />
 
             <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-                {clouds.map((cloud) => (
+                {clouds.map((cloud, index) => (
                     <li key={cloud.id}>
-                        <CloudCard cloud={cloud} />
+                        <CloudCard
+                            cloud={cloud}
+                            eager={index < EAGER_IMAGES_COUNT}
+                        />
                     </li>
                 ))}
             </ul>
