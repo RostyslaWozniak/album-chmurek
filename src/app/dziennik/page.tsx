@@ -10,6 +10,8 @@ import { getClouds } from '@/lib/clouds/queries';
 
 export const metadata: Metadata = { title: 'Dziennik obserwacji' };
 
+const EAGER_IMAGES_COUNT = 4;
+
 export default async function PageSightings({
     searchParams,
 }: PageProps<'/dziennik'>) {
@@ -43,9 +45,12 @@ export default async function PageSightings({
 
             {sightings.length > 0 ? (
                 <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-                    {sightings.map((sighting) => (
+                    {sightings.map((sighting, index) => (
                         <li key={sighting.id}>
-                            <SightingCard sighting={sighting} />
+                            <SightingCard
+                                sighting={sighting}
+                                eager={index < EAGER_IMAGES_COUNT}
+                            />
                         </li>
                     ))}
                 </ul>

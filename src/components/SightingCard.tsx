@@ -3,7 +3,13 @@ import { RarityBadge, rarityCardClassNames } from '@/components/RarityBadge';
 import { type Sighting } from '@/lib/sightings/schemas';
 import { cn, formatDate } from '@/lib/utils';
 
-export function SightingCard({ sighting }: { sighting: Sighting }) {
+export function SightingCard({
+    sighting,
+    eager = false,
+}: {
+    sighting: Sighting;
+    eager?: boolean;
+}) {
     const { cloud } = sighting;
     return (
         <article
@@ -15,6 +21,7 @@ export function SightingCard({ sighting }: { sighting: Sighting }) {
             <Image
                 src={cloud.imageUrl}
                 alt=""
+                loading={eager ? 'eager' : 'lazy'}
                 width={220}
                 height={235}
                 className="h-auto w-28 md:w-32"
